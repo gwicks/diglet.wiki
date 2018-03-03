@@ -2,6 +2,8 @@ To use references, there are three options, local references, external reference
 
 ## Local Reference
 
+Simply replaces the value relative to the root of the object.
+
 input.json
 ```json
 {
