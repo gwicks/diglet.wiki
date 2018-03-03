@@ -1,6 +1,6 @@
 To use references, there are three options, local references, external references to a specific value, and external references to a whole file. Refer to the testing directory for more examples. The syntax for each is below.
 
-### Local Reference
+## Local Reference
 
 input.json
 ```json
@@ -18,8 +18,9 @@ Output
 }
 ```
 
-### External References
+## External References
 
+### Single Object
 input.json
 ```json
 {
@@ -31,7 +32,8 @@ input.json
 bar.json
 ```json
 {
-    "baz": "bar"
+    "baz": "bar",
+    "c": "d"
 }
 ```
 
@@ -39,6 +41,33 @@ Output
 ```json
 {
    "foo": "bar",
+   "far": "test"
+}
+```
+### Full File
+input.json
+```json
+{
+    "foo": { "$ref": "./bar.json" },
+    "far": "test"
+}
+```
+
+bar.json
+```json
+{
+    "baz": "bar",
+    "c": "d"
+}
+```
+
+Output
+```json
+{
+   "foo": {
+      "baz": "bar",
+      "c": "d"
+   },
    "far": "test"
 }
 ```
