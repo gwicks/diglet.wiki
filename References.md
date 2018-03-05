@@ -2,13 +2,17 @@ To use references, there are three options, local references, external reference
 
 ## Local Reference
 
-Simply replaces the value relative to the root of the object.
+Simply replaces the value relative to the root of the object. Note that this is relative to the root of the current file, not the current object that reference is contained in.
 
 input.json
 ```json
 {
     "a": "b",
-    "c": { "$ref": "#/a" }
+    "c": { "$ref": "#/a" },
+    "object": {
+       "test": "bla",
+       "another_ref": { "$ref": "#/object/test" }
+    }
 }
 ```
 
@@ -16,11 +20,17 @@ Output
 ```json
 {
     "a": "b",
-    "c": "b"
+    "c": "b",
+    "object": {
+       "test": "bla",
+       "another_ref": "bla"
+    }
 }
 ```
 
 ## External References
+
+Note that when referring to external files, it is currently limited to local filesystem references.
 
 ### Single Object
 input.json
