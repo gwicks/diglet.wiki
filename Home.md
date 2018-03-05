@@ -6,4 +6,5 @@ When processing a file, the order is to resolve references first, then apply par
 
 ## File Syntax
 [References](https://github.com/gwicks/diglet/wiki/References)
+
 [Parenting](https://github.com/gwicks/diglet/wiki/Parenting)
