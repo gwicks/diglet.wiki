@@ -57,6 +57,9 @@ Output
 }
 ```
 ### Full File
+
+To include an entire file, simply reference it by path without any query on the end.
+
 input.json
 ```json
 {
