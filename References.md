@@ -30,9 +30,12 @@ Output
 
 ## External References
 
-Note that when referring to external files, it is currently limited to local filesystem references.
+Note that when referring to external files, it is currently limited to local filesystem references. When parsing them, it will always parse any refs in those files recursively before merging the result into the main file.
 
 ### Single Object
+
+This uses the same syntax for object selection as above.
+
 input.json
 ```json
 {
